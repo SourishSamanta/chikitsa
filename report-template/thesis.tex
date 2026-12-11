@@ -1,0 +1,1649 @@
+% =====================================================================
+% Chikitsa minor project report, written into the ADAMAS University
+% template from "Minor project report_template.zip" (audiss.cls).
+% The title page, certificate, acknowledgement, declaration, abstract,
+% lists, abbreviations, notation and chapter order follow that sample.
+% The text is taken from ../report.md and checked against the code in
+% ../app and ../server. Chapter 5 also records a manual live run of the
+% app on a phone (two Hinglish chat screenshots, 20:02 and 20:03).
+% Screenshot files go in figures/ as app-chat-cough.png and
+% app-chat-allergy.png; see figures/README.md.
+%
+% Student and guide names are filled in the macros below.
+% =====================================================================
+\documentclass[BTech]{audiss}
+
+% The sample loads the old "times" and "t1enc" packages. Both are
+% obsolete in current TeX distributions, so mathptmx (Times) with T1
+% encoding is used instead. The class file itself is untouched.
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{ifpdf}
+\ifpdf
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,plainpages=false,pdfpagelabels,breaklinks]{hyperref}
+\else
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,plainpages=false,pdfpagelabels,linktocpage]{hyperref}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\newcommand{\projecttitle}{Chikitsa: Dadi Maa ke Nuskhe and a RAG AI Assistant}
+\newcommand{\studentA}{MD. Samiul Islam (Roll No. UG/02/BTCSE/2023/034)}
+\newcommand{\studentB}{Sourish Samanta (Roll No. UG/02/BTCSE/2023/060)}
+\newcommand{\studentC}{Aviroop Pal (Roll No. UG/02/BTCSE/2023/061)}
+\newcommand{\guidename}{Dr. Bodhi Chakraborty}
+\newcommand{\guidedesignation}{Mentor}
+
+% Small helper for the long file paths and command names used in the text.
+\newcommand{\code}[1]{\texttt{#1}}
+\hypersetup{pdftitle=\projecttitle}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Title page (layout from the template sample)
+\begin{titlepage}
+\centering
+
+{\bfseries\large MINOR PROJECT REPORT\\[0.6em]}
+{\normalfont\large On\\[0.8em]}
+{\LARGE\textbf{\textit{``\projecttitle''}}}\\[1.2em]
+
+{\small Submitted in partial fulfilment of the requirements for the award of\\[0.6em]
+\textbf{Bachelor of Technology (B.Tech)}\\[0.6em]
+In the department of\\[0.6em]
+\textbf{Computer Science \& Engineering}}\\[1.2em]
+
+\includegraphics[width=0.30\textwidth]{au.jpg}\\[1em]
+
+{\itshape Submitted by:}\\[0.6em]
+{\bfseries \studentA}\\[0.4em]
+{\bfseries \studentB}\\[0.4em]
+{\bfseries \studentC}\\[1.8em]
+
+{\itshape Under the Guidance of}\\[0.6em]
+{\bfseries \guidename}\\
+{(\guidedesignation)}\\[0.6em]
+
+\vfill
+{\small \textbf{School of Engineering \& Technology}\\
+\textbf{ADAMAS University, Kolkata, West Bengal}\\
+December 2026}
+
+\end{titlepage}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Certificate
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\addcontentsline{toc}{chapter}{CERTIFICATE}
+\begin{center}
+{\Large \textbf{CERTIFICATE}}\\[1.5em]
+\end{center}
+
+\vspace{1em}
+\noindent
+This is to certify that the project report entitled
+\textit{``\projecttitle''}, submitted to the School of Engineering
+\& Technology (SOET), \textbf{ADAMAS UNIVERSITY, KOLKATA} in partial
+fulfilment for the completion of the seventh semester of the degree of
+\textbf{Bachelor of Technology} in the department of
+\textbf{Computer Science \& Engineering}, is a record of bona fide
+work carried out by \textbf{\studentA}, \allowbreak
+\textbf{\studentB} and \textbf{\studentC} under our guidance.
+
+All help received by us from various sources has been duly
+acknowledged.
+No part of this report has been submitted elsewhere for award of any
+other degree.
+
+\vspace{1.5in}
+\begin{center}
+\rule{8cm}{0.4pt}\\
+{\textbf{\guidename}}\\
+{(\guidedesignation)}\\[3em]
+
+\rule{8cm}{0.4pt}\\
+{\textbf{Dr. Bodhi Chakraborty}}\\
+{(Project Coordinator)}\\[3em]
+
+\rule{8cm}{0.4pt}\\
+{\textbf{Dr. Sajal Saha}}\\
+{(Asso. Dean \& HOD CSE)}
+\end{center}
+
+\pagebreak
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Acknowledgements
+\addcontentsline{toc}{chapter}{ACKNOWLEDGEMENT}
+\begin{center}
+{\Large \textbf{ACKNOWLEDGEMENT}}\\[2em]
+\end{center}
+
+We are grateful to \guidename{} for guiding this project and for
+reading earlier drafts of this report. The comments on scope were
+useful. We had to cut the first idea down to something we could
+actually build and test, and the project is better for that.
+
+We also thank the School of Engineering \& Technology, ADAMAS
+University, for letting us take up a project of this kind. Most of
+the technical work rested on documentation and examples that other
+people maintain in public: the Expo and React Native guides, the
+Express documentation, and the Google Gemini API pages. Building on
+those saved us weeks of guesswork.
+
+Finally, we thank our families, who were happy to test remedy searches
+and to say when a reply sounded wrong. That kind of testing is hard
+to replace with log files.
+
+\pagebreak
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Declaration
+\addcontentsline{toc}{chapter}{DECLARATION}
+\begin{center}
+{\Large \textbf{DECLARATION}}\\[2em]
+\end{center}
+
+\noindent
+We, the undersigned, declare that the project entitled
+\textit{``\projecttitle''}, being submitted in partial fulfilment
+for the award of Bachelor of Technology in Computer Science \&
+Engineering, affiliated to ADAMAS University, is the work carried
+out by us.
+
+\vspace{6em}
+\noindent
+\begin{minipage}[t]{0.46\textwidth}
+  \centering
+  \rule{0.85\textwidth}{0.4pt}\\
+  \textbf{\studentA}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+  \centering
+  \rule{0.85\textwidth}{0.4pt}\\
+  \textbf{\studentB}
+\end{minipage}
+
+\vspace{1.4cm}
+\noindent
+\begin{minipage}[t]{0.46\textwidth}
+  \centering
+  \rule{0.85\textwidth}{0.4pt}\\
+  \textbf{\studentC}
+\end{minipage}
+
+\pagebreak
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Abstract
+\abstract
+
+\vspace*{2pt}
+
+\noindent
+Many Indian households still treat a cough, acidity or a headache
+with remedies made in the kitchen. Ginger tea, turmeric milk and
+ajwain water are familiar examples. That knowledge is usually passed
+down by word of mouth, so nobody can search or check it well.
+Chikitsa puts the same remedies into a phone app and adds a chat
+assistant called Dadi Maa AI.
+
+The app is written in React Native with Expo and runs on Android, iOS
+and the web from one codebase. It has four tabs: the chat, a remedy
+index, daily tips and saved remedies. Behind the chat, a Node.js and
+Express server stops the model answering from memory. It first
+searches a small knowledge base in CSV files: 8 remedies, 6 daily tips
+and 5 ingredient notes. It embeds the texts with Gemini, stores the
+vectors, and ranks records by cosine similarity plus a keyword score.
+The model then answers using only the retrieved
+records and returns a remedy ID, so the app can show the matching
+card. Each reply lists its sources.
+
+Two safety choices shape the design. Emergency wording is checked
+with regular expressions before the model is called; chest pain gets
+an emergency message, not a remedy. If the server is unreachable, the
+app falls back to a keyword matcher stored on the device.
+
+We checked the repository commit by commit rather than trusting the
+README. The 30 JavaScript files at the audited commit (\code{4e49847})
+pass syntax and configuration checks. We also ran the app on a phone
+and recorded two chats: a Hinglish cough query at 20:02 and a
+follow-up about a ginger allergy at 20:03 (figure~\ref{fig:livechat}).
+Both replies came back in Hinglish, matched the knowledge records
+they were based on, and ended with a direction to a doctor. That is a
+manual check of two cases, not a measured accuracy figure. What the
+code and the live screens together show is a working structure with
+clear limits: saved remedies live only in memory, the same remedies
+are stored twice, and the emergency patterns cover English only.
+Chapter 5 gives the details and the order in which to fix them.
+
+It covers everyday, mild discomfort only; it does not diagnose or
+replace a doctor.
+
+\noindent KEYWORDS: \hspace*{0.5em} \parbox[t]{4.4in}{React Native;
+Expo; Node.js; Express; RAG; Google Gemini; embeddings; cosine
+similarity; home remedies; Hinglish.}
+
+\pagebreak
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Table of contents etc.
+\begin{singlespace}
+\tableofcontents
+\thispagestyle{empty}
+\end{singlespace}
+\listoftables
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\listoffigures
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Abbreviations
+\abbreviations
+
+\noindent
+\begin{tabbing}
+xxxxxxxxxxx \= xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \kill
+\textbf{AI}   \> Artificial intelligence \\
+\textbf{API}  \> Application programming interface \\
+\textbf{CORS} \> Cross-origin resource sharing \\
+\textbf{CSV}  \> Comma-separated values \\
+\textbf{JSON} \> JavaScript Object Notation \\
+\textbf{LLM}  \> Large language model \\
+\textbf{RAG}  \> Retrieval-augmented generation \\
+\textbf{UI}   \> User interface \\
+\end{tabbing}
+
+\pagebreak
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Notation
+\chapter*{NOTATION}
+\addcontentsline{toc}{chapter}{NOTATION}
+
+\begin{singlespace}
+\noindent
+\begin{tabbing}
+xxxxxxxxxxx \= xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \kill
+\textbf{$s$} \> Hybrid relevance score for one knowledge record \\
+\textbf{$s_{\mathrm{sem}}$} \> Cosine similarity between the query
+  and record embeddings \\
+\textbf{$s_{\mathrm{kw}}$} \> Keyword overlap score, between 0 and 1 \\
+\textbf{$K$} \> Maximum number of records retrieved
+  (\code{RAG\_TOP\_K}, default 4) \\
+\textbf{$\tau$} \> Minimum hybrid score a record needs
+  (\code{RAG\_MIN\_SCORE}, default 0.52) \\
+\textbf{$d$} \> Embedding dimension (default 768) \\
+\end{tabbing}
+\end{singlespace}
+
+The hybrid score used by the retriever is
+
+\[
+  s \;=\; 0.85\, s_{\mathrm{sem}} \;+\; 0.15\, s_{\mathrm{kw}} .
+\]
+
+\pagebreak
+\clearpage
+\pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Chapter 1: Introduction
+\chapter{INTRODUCTION}
+\label{chap:intro}
+
+Every Indian family I know has an opinion about ginger tea. It is
+good for a cough, my grandmother says, and she says it with the
+confidence of someone who has made it a hundred times. Turmeric milk
+cures aches. Ajwain water settles acidity after a heavy meal. This
+knowledge works well inside one household because everyone hears the
+same version. Outside that household it falls apart. The recipe
+lives in somebody's memory, the dosage lives in a guess, and the one
+person who knows it properly might not be around when you need it.
+
+Chikitsa starts from that gap. The name means treatment or remedy.
+The project turns a small set of home remedies into something you
+can search on a phone, read in full, and ask questions about in the
+mixing of English and Hindi that people actually use. A React Native
+app shows the remedies. A small Node.js server answers chat
+questions, but it is not allowed to improvise. It searches a set of
+reference files first, and the language model writes its reply from
+what the search found.
+
+This report is an audit of that codebase. We read the repository
+file by file, checked the counts and settings against the code, ran
+the checks that do not need an API key, and ran the finished app on a
+phone for two recorded Hinglish chats (section 5.4). The commit we
+audited is
+\code{4e49847} on the \code{master} branch of
+\url{github.com/SourishSamanta/chikitsa}~\cite{repo}. At that commit
+the tree has 44 tracked files, 30 of them JavaScript.
+
+Roadmap. Chapter 2 explains the ideas behind the project. Chapter 3
+lists the technology. Chapter 4 describes how the system is built
+and how a question travels through it. Chapter 5 says what we
+verified in the code, what the two live phone chats showed, what is
+still unproven, and what the weak spots are.
+
+\section{Background}
+
+Home remedies have three problems as a knowledge base. First, they
+are dispersed. A recipe may sit with one relative, a precaution with
+another. Second, the terms vary. The same ingredient is ginger,
+adrak, or the Devanagari spelling, depending on who is speaking.
+Third, there is rarely a record of dose or of when not to use
+something. Folklore carries the remedy and drops the footnote.
+
+A phone closes none of those gaps by itself. Putting a recipe on a
+screen is only storage. The useful change is structure: a remedy
+becomes a record with ingredients, steps, dose, the time of day it
+is usually taken, a short explanation, and precautions. Once records
+share that shape, they can be searched by symptom, by ingredient, or
+by category.
+
+Chat adds a second change. Most people do not browse a catalogue
+when they feel unwell. They ask a question. A large language model
+can answer such questions fluently, and that fluency is the danger
+here. The model may invent an ingredient, a dose, or a
+confident-sounding reason. For general trivia that is an annoyance.
+For health advice it is not acceptable, even for mild complaints,
+because the user cannot easily tell which sentence was grounded and
+which was made up.
+
+Retrieval-augmented generation, usually shortened to RAG, is the
+standard answer to this problem. The system retrieves a few relevant
+records from a trusted collection and tells the model to answer from
+those records only. The model still writes the sentences. It no
+longer chooses the facts. That split is the whole design of
+Chikitsa, and section 2.4 explains it in more detail.
+
+Two further requirements shaped the build. An emergency must never
+receive a home remedy, so the safety check runs before any model
+call and does not depend on the model behaving well. And the app
+should keep working when the server is off, because a remedy search
+that fails because a laptop is closed is not much use. The app
+therefore carries its own copy of the remedies and a simple keyword
+matcher for offline questions.
+
+\section{Purpose of the project}
+
+The purpose of this project is to build a small working version of
+the above: a phone app for eight well-known home remedies, a chat
+assistant whose answers can be traced to a reference file, and a
+safety rule that keeps emergencies out of the remedy path.
+
+The objectives we set were:
+
+\begin{enumerate}
+  \item To record each remedy once, with ingredients, steps, dose,
+        timing, rationale and precautions, so the content can be read
+        and searched.
+  \item To let a user ask symptom questions in English or in Hinglish
+        and get an answer that follows the user's phrasing back.
+  \item To ground every generated answer in retrieved records, and to
+        return the source records with the answer so the claim can be
+        checked.
+  \item To detect emergency descriptions before generation and reply
+        with emergency guidance instead of a remedy.
+  \item To keep the remedy catalogue usable when the server is
+        unreachable, by answering from data stored in the app.
+  \item To make the knowledge base editable without writing code, by
+        reading plain CSV, text and document files and rebuilding the
+        search index with one command.
+\end{enumerate}
+
+Each objective maps to code we can point at. Chapter 5 goes through
+them one by one.
+
+\section{Problem statement}
+
+The practical problem has four parts.
+
+\begin{enumerate}
+  \item Remedy knowledge is held informally. It cannot be searched by
+        symptom or ingredient, and the details that matter most, such
+        as dose and precautions, are the first to be lost.
+  \item A general chatbot answers health questions from training
+        data. It may produce a remedy that does not exist or a dose
+        that no reference supports, in a tone that sounds certain.
+  \item Some messages describe emergencies. Any system that treats
+        those messages like ordinary remedy requests will cause harm
+        by delay.
+  \item The remedy data must still be reachable in low-connectivity
+        situations, when a backend server and its API key are not
+        available.
+\end{enumerate}
+
+The project covers everyday, mild discomfort only. It does not
+diagnose, it does not detect objects in photos, and it does not
+measure a leaf or a lesion. If a symptom is serious, persistent or
+getting worse, the correct output of the app is a direction to a
+doctor. The interface says so in a disclaimer the user can open from
+the header, on every screen.
+
+\section{Scope and requirements}
+
+Table~\ref{tab:requirements} lists what the finished app had to do.
+It is the short version of the requirement list we worked from,
+kept here because chapter 5 checks the code against it.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Functional requirements}
+  \label{tab:requirements}
+  \small
+  \begin{tabularx}{\textwidth}{@{}p{1.3cm} X@{}}
+    \toprule
+    \textbf{ID} & \textbf{Requirement} \\
+    \midrule
+    FR-1 & The user can ask a symptom or ingredient question in chat,
+      in English or Hinglish, and receives a grounded reply. \\
+    FR-2 & When a remedy matches, the reply shows a full remedy card:
+      ingredients, steps, dosage, timing, explanation, precautions. \\
+    FR-3 & The user can browse and search remedies by category and by
+      free text (title, subtitle, tags, ingredients). \\
+    FR-4 & The user can save remedies and view them in a Saved tab
+      with a count badge. \\
+    FR-5 & The user can read daily Ayurvedic habits and ingredient
+      spotlights. \\
+    FR-6 & Emergency phrasing must get emergency guidance (108 or 112
+      in India, 911 in the US), never a remedy. \\
+    FR-7 & The app must keep answering from on-device data when the
+      server is unavailable. \\
+    FR-8 & A maintainer can add knowledge files and rebuild the vector
+      index without code changes or a restart. \\
+    FR-9 & Short follow-ups such as ``what about at night'' keep the
+      context of the previous turns. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Three non-functional requirements matter more than the rest, because
+they decided real design choices. The app has to run on Android, iOS
+and the web from one codebase (FR-1 to FR-5 would have tripled the
+work otherwise). It has to stay usable when the server fails, which
+is why the offline matcher exists at all. And its answers have to be
+checkable: every reply carries its source records, and the remedy ID
+in a reply is accepted only if that remedy was retrieved. A fast but
+unverifiable chat would have been easier to build and worth less.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Chapter 2: Literature review
+\chapter{LITERATURE REVIEW}
+
+\section{Home remedies as oral knowledge}
+
+A remedy like haldi doodh survives because it is short, cheap and
+repeated. What oral transmission does not preserve is precision. One
+household uses a pinch of black pepper, another uses none. One
+version of a honey remedy warns against boiling the water, another
+does not mention heat at all. When these recipes are written into an
+app, somebody has to choose one version and write down the
+precautions with it. That choice is editorial, and it should be
+visible. In Chikitsa the remedies sit in CSV files that anyone can
+open, and the precautions column is part of every record. A reader
+can therefore see exactly what the app claims, and a maintainer can
+correct a record without touching code.
+
+\section{Search by keyword and its limits}
+
+The simplest way to search remedy text is keyword matching: find the
+records that contain the user's words. This works when the user uses
+the same words as the record. It fails in the normal case. A user
+types ``pet mein gas'' after a meal, while the record is filed under
+acidity and bloating. A user types adrak, the record says ginger, and
+a strict matcher finds nothing.
+
+The app keeps a keyword matcher for offline use, and sections 3.2
+and 4.7 describe it. It is deliberately simple: eight intents, one per
+remedy, matched on words. We treat it as a fallback that keeps the
+lights on, not as the main search. The main search needs to handle a
+user who describes a symptom without naming the remedy, in either
+language.
+
+\section{Why an ungrounded chatbot is the wrong tool here}
+
+A large language model asked ``what helps a cough'' will answer
+readily, whether or not it has a reliable source. Work on medical
+question answering keeps finding the same pattern: fluent answers,
+plausible ingredient names, and dosages that vary from one run to the
+next. The risk is not that the model sounds foolish. The risk is
+that it sounds sure.
+
+For this project the answer is architectural, not a request to the
+model to ``be careful''. Careful-sounding prompts are easy to ignore
+under load or after a provider update. A retrieval step is harder to
+bypass: if the model is only ever given the retrieved records, plus
+an instruction to refuse when nothing relevant was found, an
+invented remedy has nowhere to come from. It can still phrase a real
+remedy badly. It cannot cite a remedy that is not in the file. That
+distinction is the reason for the whole backend.
+
+\section{Retrieval-augmented generation}
+
+Lewis and colleagues described retrieval-augmented generation in
+2020 for knowledge-intensive questions~\cite{lewis2020rag}. The idea
+is plain. Keep the knowledge outside the model, in a collection you
+control. For each question, retrieve the passages that seem
+relevant, and give them to the model as context. The model combines
+its language ability with your facts. When the facts change, you
+change the collection, not the model.
+
+Chikitsa follows that pattern at a small scale. The collection is
+two CSV files. Retrieval uses embeddings, which the next section
+covers. Generation uses Google Gemini with an instruction that
+restricts answers to the retrieved context, and with a structured
+output (JSON with a reply string and a remedy ID) so the app does not
+have to scrape a paragraph for the remedy name. The structured
+output has a practical effect we did not expect: the app can attach
+the full remedy card programmatically, which means the precautions
+the user sees are the ones in the record, not a condensed version
+the model rewrote.
+
+\section{Embeddings and hybrid retrieval}
+
+An embedding converts a piece of text into a list of numbers in such
+a way that texts with similar meaning get similar numbers. Chikitsa
+embeds each knowledge record as a 768-dimensional vector using
+Gemini's \code{gemini-embedding-001} model. To answer a question, the
+server embeds the question the same way and compares vectors by
+cosine similarity. Records whose vectors point in a similar
+direction score higher.
+
+Pure semantic search has a weakness that showed up in our thinking
+about Hinglish. Ingredient names are exact tokens. Adrak, haldi and
+tulsi carry most of the signal in a mixed-language query, and a
+semantic score alone can rank a record about the right symptom above
+the record that actually contains adrak. The retriever therefore
+blends two scores. Cosine similarity gets a weight of 0.85. A keyword
+overlap score, which counts how many of the question's content words
+appear in the record text or its tags, gets 0.15. The stop-word list
+covers English and common Hindi particles, so words like hai or mein
+do not dominate the count. The blend is simple arithmetic in
+\code{retriever.js}. We kept it that way on purpose. With 19 records,
+a fancy ranking scheme would be decoration.
+
+Two settings control the result. Only records scoring at least 0.52
+are passed to the model, and at most four records are passed. Below
+that threshold the model is told that no relevant knowledge was
+found, and it should say so. A refusal with a list of supported
+topics is a better answer than a confident guess.
+
+\section{Position of this project}
+
+Most published RAG work evaluates on large corpora with measured
+accuracy. Chikitsa makes no such claim. It is a prototype with 19
+records, built to test whether the structure (plain files, hybrid
+retrieval, grounded generation, a deterministic safety gate, and an
+offline fallback) holds together in a real app. Chapter 5 states the
+limits plainly: the code paths exist and pass syntax and
+configuration checks, two chats were run live on a phone (section
+5.4), but no live accuracy number was measured for
+this report. Anyone extending the project should build a small set
+of test questions in English and Hinglish and measure retrieval hit
+rate before tuning the thresholds.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Chapter 3: Technology
+\chapter{TECHNOLOGY}
+
+\section{Software stack}
+
+Table~\ref{tab:stack} lists the technologies in the repository, with
+the versions exactly as declared in the two \code{package.json}
+files. Nothing here is exotic. The choices favour a codebase one
+student can run, read and restart on a laptop.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Main technologies used in the project}
+  \label{tab:stack}
+  \small
+  \begin{tabularx}{\textwidth}{@{}p{2.6cm} p{4.3cm} X@{}}
+    \toprule
+    \textbf{Layer} & \textbf{Technology} & \textbf{Version and role} \\
+    \midrule
+    App framework & Expo~\cite{expo} & SDK $\sim$54.0.0. Dev server and
+      Metro bundler; the web build uses Metro
+      (\code{"bundler": "metro"} in \code{app.json}). \\
+    UI runtime & React Native & 0.81.5 with React 19.1.0. One codebase
+      for Android, iOS and web. \\
+    Icons & @expo/vector-icons & 15.0.3. Ionicons on every screen. \\
+    Layout & react-native-safe-area-context & $\sim$5.6.0. Safe-area
+      insets for the fixed header and tab bar. \\
+    Server & Express~\cite{express} & 4.21.2. Routes, JSON body parsing
+      with a 1\,MB limit, and the health endpoint. \\
+    AI provider & Google Gemini (@google/genai)~\cite{gemini} & 1.0.0.
+      Embeddings and answer generation. Models are set by environment
+      variables. \\
+    File parsing & csv-parse, mammoth & 5.6.0 and 1.9.0.
+      CSV rows become documents; \code{.docx} text is extracted for
+      indexing. \\
+    Configuration & dotenv, cors & 16.4.7 and 2.8.5.
+      Server settings come from \code{server/.env}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Default model settings live in \path{server/src/config.js}. The chat
+model defaults to \code{gemini-3.8-flash} with
+\code{gemini-3.5-flash-lite} as the configured fallback. The generator
+adds one more last resort, \code{gemini-3.1-flash-lite}, when the
+first two are overloaded. Embeddings use \code{gemini-embedding-001}
+at 768 dimensions. These names are defaults, not guarantees: model
+availability depends on the account and region, and section 5.5
+returns to that risk.
+
+\section{Frontend: the Expo app}
+
+The app has no navigation library. \code{App.js} holds an
+\code{activeTab} state (\code{chat}, \code{remedies}, \code{tips},
+\code{saved}) and renders the matching screen under a fixed header.
+The bottom tab bar hides while the keyboard is open, which matters
+in chat: the input stays reachable and the header never moves. Saved
+remedies are ordinary React state, initialised to \code{['rem-1']},
+so one remedy appears saved on a first launch. The Saved tab shows a
+badge with the count.
+
+The four screens divide the work plainly. ChatScreen owns the message
+list, the quick-prompt chips and the send path. RemediesScreen
+searches the eight remedies by title, subtitle, tags and ingredients,
+and filters them by category pills. TipsScreen has two parts, daily
+habits and ingredient spotlights. SavedScreen lists bookmarked
+remedies in full cards and shows an empty state when there are none.
+
+Components stay small. RemedyCard is the largest: category and
+preparation time badges, a bookmark toggle, ingredient chips,
+expandable steps, a dose-and-timing grid, the explanation, and the
+precautions. ChatBubble embeds that card under a bot message when the
+message carries a remedy. DailyTipCard does a similar expandable job
+for tips. Header and DisclaimerBanner provide the title bar and the
+medical disclaimer modal.
+
+The app also carries its own copy of the content in \code{src/data/}
+(remedies, tips, and the offline matcher in \code{botKnowledge.js}).
+That copy is what makes offline use possible. It is also, as chapter
+5 discusses, the project's main maintenance risk.
+
+\section{User interface design}
+
+The colours are centralised in \path{src/theme/colors.js} as
+\code{COLORS}, \code{SPACING} and \code{RADIUS} tokens used by every
+component. The palette is a deep Ayurvedic green (\#1B4332) as the
+primary colour, leaf and sage greens around it, a turmeric-saffron
+accent (\#D97706), and a warm papyrus background (\#FBF9F5). It reads
+as a kitchen shelf rather than a clinic, which suits the subject.
+
+The information architecture is four bottom tabs: Dadi Maa AI (chat),
+Nuskhe Index (remedies), Health Tips and Saved, with the count badge
+on Saved. The header never moves, the bottom bar hides when the
+keyboard opens, and in chat only the input area responds to the
+keyboard. First-time users get six one-tap quick prompts so they do
+not have to invent a first question. Bot replies show a typing
+indicator (``Dadi Maa is preparing remedy advice\ldots''), timestamps,
+and the remedy card inside the bubble when one matched. Remedy cards
+expand and collapse with a \code{LayoutAnimation} ease-in-out, so the
+steps open in place instead of jumping to a new screen.
+
+The running chat screen matches that description, as the screenshots
+in figure~\ref{fig:livechat} show. The fixed header carries the leaf
+logo, the name Chikitsa, the line ``Dadi Maa ke Authentic Nuskhe'' and
+a round information button at the right. Below it, a row labelled
+``QUICK PROMPTS FOR DADI MAA'' scrolls sideways, so the third chip is
+cut off at the screen edge until the user swipes. The welcome bubble
+is signed ``Just now'', user messages sit in dark green bubbles at
+the right with a clock time underneath, and bot messages sit at the
+left under an orange leaf avatar and the name ``Dadi Maa AI''. The
+send button is grey while the input is empty and takes the primary
+green once text is typed. The bottom bar shows the four tabs, and the
+Saved tab carries its count badge, reading 1 on a first launch
+because \code{App.js} initialises the saved list to
+\code{['rem-1']}.
+
+\section{Backend: the Express RAG service}
+
+The server is plain Node.js using ES modules. \code{src/index.js}
+sets up CORS, JSON parsing, request logging and \code{GET /api/health},
+then loads the vector store at startup. A failed load at startup is a
+warning, not a crash, because the remedy catalogue in the app still
+works.
+
+The chat route in \code{src/routes/chat.js} is the centre of the
+system. It validates the query (a non-empty string, at most 1000
+characters), runs the safety check, retrieves records, generates the
+answer, validates the remedy ID, and returns a JSON body that includes
+the source records. A second route, \code{POST /api/reindex}, rebuilds
+the index while the server keeps running.
+
+The RAG modules under \code{src/rag/} each do one job:
+
+\begin{description}
+  \item[fileParser.js] Scans \code{server/knowledge/} recursively for
+        \code{.csv}, \code{.txt}, \code{.md}, \code{.docx} and
+        \code{.doc} files. Each CSV row becomes one document. Long text
+        files are cut into chunks of 900 characters with 150 characters
+        of overlap.
+  \item[embeddings.js] Holds a single Gemini client. Single texts use
+        \code{embedText}; batches of 20 use \code{embedBatch} and check
+        that the returned vector count matches the input count.
+  \item[vectorStore.js] Writes and reads
+        \path{server/data/vectorStore.json} and computes cosine
+        similarity by hand.
+  \item[retriever.js] Blends semantic and keyword scores, filters by
+        the minimum score, and returns the top records.
+  \item[safety.js] Holds the emergency patterns. It has no dependencies
+        and no model calls.
+  \item[generator.js] Builds the context block, sends it to Gemini with
+        the grounding instruction and a JSON response schema, walks the
+        model fallback chain, and accepts a remedy ID only if that ID
+        was among the retrieved records.
+\end{description}
+
+\section{Project structure}
+
+The tree is short enough to print, so here it is. The split that
+matters is the one between \code{app/} (what
+the user sees and what works offline) and \code{server/} (search and
+generation).
+
+\begin{verbatim}
+chikitsa/
+|-- app/                    Expo app
+|   |-- App.js              header, 4 tabs, saved state
+|   |-- src/screens/        Chat, Remedies, Tips, Saved
+|   |-- src/components/     RemedyCard, ChatBubble, cards, chips
+|   |-- src/data/           remedies, tips, offline matcher
+|   |-- src/services/       ragService.js (server client)
+|   `-- src/theme/          colours, spacing, radius tokens
+`-- server/                 Express RAG service
+    |-- knowledge/          remedies.csv, knowledge.csv
+    |-- data/               vectorStore.json (generated)
+    |-- src/config.js       models, ports, thresholds
+    |-- src/index.js        entry point, /api/health
+    |-- src/routes/chat.js  /api/chat, /api/reindex
+    |-- src/rag/            parser, embeddings, store,
+    |                       retriever, safety, generator
+    `-- src/scripts/        ingest, smoke test
+\end{verbatim}
+
+\section{Why this stack, and what it costs}
+
+The stack separates three things that change for different reasons.
+The content changes most often, so it is plain files. The phrasing of
+answers changes when the provider changes, so generation sits behind
+one module. The screen layout changes least, so it lives in the app.
+
+Plain files have a cost we should state. The vector store is one JSON
+file loaded into memory, and every query scores every record. For 19
+records that is nothing. For a few thousand records it would be the
+wrong tool, and a proper vector database would be needed. We accepted
+that limit knowingly because the corpus is small and the alternative
+(a database server to install and secure) would have slowed down the
+actual work. The future scope chapter returns to this.
+
+The Expo choice has a similar trade. One codebase reaches a physical
+phone through Expo Go with no native build setup, which is how the
+app was tested by family members. The price is that the phone must
+reach the server over the local network, and the app configuration
+allows cleartext HTTP for that reason (\code{usesCleartextTraffic:
+true}). That is fine on a home network. It is not a production setup,
+and the report does not pretend otherwise.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Chapter 4: Methodology
+\chapter{METHODOLOGY}
+
+\section{System overview}
+
+Figure~\ref{fig:architecture} shows the pieces and the direction of
+travel for a chat question. The short version: the app asks the
+server, the server checks for emergencies, searches the knowledge
+files, asks Gemini to write from what it found, and returns text plus
+sources. If the server cannot be reached, the app answers from its
+own copy instead and marks the message as an offline reply.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      node distance=9mm,
+      box/.style={draw, rounded corners=2pt, align=center,
+                  font=\small, text width=8.2cm, inner sep=5pt},
+      smallbox/.style={draw, rounded corners=2pt, align=center,
+                       font=\small, text width=5.4cm, inner sep=4pt},
+      arr/.style={-{Stealth[length=2.4mm]}, thick}
+    ]
+    \node[box] (kb) {Knowledge files in \texttt{server/knowledge/}\\
+      \texttt{remedies.csv} (8) \quad \texttt{knowledge.csv} (11)};
+    \node[box, below=of kb] (ingest) {Indexing: \texttt{npm run ingest} or
+      \texttt{POST /api/reindex}\\
+      parse, embed in batches of 20, save vectors};
+    \node[box, below=of ingest] (vs) {Vector store\\
+      \texttt{server/data/vectorStore.json} (768-dimensional embeddings)};
+    \node[box, below=of vs] (ret) {Retriever: hybrid score
+      $0.85 \times \mathrm{cosine} + 0.15 \times \mathrm{keyword}$\\
+      keep score $\geq 0.52$, top 4};
+    \node[box, below=of ret] (gen) {Generator (Gemini): answer only from the
+      retrieved records, return JSON};
+    \node[box, below=of gen] (app) {Expo app: chat reply plus remedy card and
+      source list};
+    \node[smallbox, right=12mm of ret] (safe) {Safety check first:\\
+      emergency wording returns a helpline\\
+      message; Gemini is not called};
+    \node[smallbox, right=12mm of app] (off) {Offline path in the app:\\
+      keyword matcher over on-device data};
+    \draw[arr] (kb) -- (ingest);
+    \draw[arr] (ingest) -- (vs);
+    \draw[arr] (vs) -- (ret);
+    \draw[arr] (ret) -- (gen);
+    \draw[arr] (gen) -- (app);
+    \draw[arr] (safe) -- (ret);
+    \draw[arr] (app) -- (off);
+  \end{tikzpicture}%
+  }
+  \caption{Overall workflow of the Chikitsa system}
+  \label{fig:architecture}
+\end{figure}
+
+\section{Knowledge base preparation}
+
+The knowledge base is two CSV files. \code{remedies.csv} holds the
+eight remedies, \code{rem-1} to \code{rem-8}.
+Table~\ref{tab:remedies} lists them. Each row carries a subtitle,
+difficulty, tags, measured ingredients, numbered steps, the best time
+to take it, the dose, a plain-language explanation and precautions.
+The tags mix English symptom words with Hindi ingredient names such
+as Adrak, Haldi and Laung. Those tags do real work: they are what a
+Hinglish query can match exactly during retrieval.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Remedies in the knowledge base (\texttt{remedies.csv})}
+  \label{tab:remedies}
+  \small
+  \begin{tabularx}{\textwidth}{@{}l X l l@{}}
+    \toprule
+    \textbf{ID} & \textbf{Remedy} & \textbf{Category} & \textbf{Prep.} \\
+    \midrule
+    rem-1 & Ginger, lemon and honey warm water elixir & respiratory & 5 mins \\
+    rem-2 & Golden turmeric milk (haldi doodh) & respiratory & 7 mins \\
+    rem-3 & Ajwain and kala namak digestive decoction & digestive & 3 mins \\
+    rem-4 & Tulsi and clove kadha for sore throat & throat & 8 mins \\
+    rem-5 & Ginger and mint head soother & headache & 5 mins \\
+    rem-6 & Warm clove pressed remedy for toothache & throat & 1 min \\
+    rem-7 & Fresh amla and honey immunity booster & immunity & 4 mins \\
+    rem-8 & Warm nutmeg (jaiphal) milk for deep rest & sleep & 5 mins \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\code{knowledge.csv} holds the other eleven records. Six are daily
+habits (\code{tip-1} to \code{tip-6}): morning copper water, warm
+water after meals, saunf and mishri after lunch, an early dinner
+rule, oil pulling, and a daily amla habit. Five are ingredient notes
+(\code{ing-1} to \code{ing-5}) covering ginger, turmeric, tulsi and
+ajwain in detail, plus a combined note for lemon, honey, black
+pepper, cumin, clove, ghee, mustard oil and garlic.
+
+Tags in both files are separated by semicolons. During indexing they
+become part of the document metadata and are used by the keyword half
+of retrieval.
+
+\section{Indexing}
+
+Indexing turns files into searchable vectors. It runs from the
+command line (\code{npm run ingest}) or over HTTP
+(\code{POST /api/reindex}), and both paths call the same functions.
+
+First, \code{loadKnowledgeFiles} walks \code{server/knowledge/}
+recursively. CSV files produce one document per row, formatted as
+field-name and value lines, with metadata taken from the row (type,
+remedy ID, title, category, tags). Text and Markdown files are split
+into 900-character chunks with 150 characters of overlap, breaking at
+paragraph or sentence boundaries where possible. Word documents are
+read with mammoth; the older \code{.doc} format gets a best-effort
+text extraction, and the code comment says plainly that saving as
+\code{.docx} gives better results.
+
+Second, \code{embedBatch} sends the document texts to Gemini in
+batches of 20, using the \code{RETRIEVAL\_DOCUMENT} task type and 768
+output dimensions. If the number of returned vectors does not match
+the batch, the code throws rather than storing a misaligned index.
+That check is small and worth having.
+
+Third, \code{saveVectorStore} writes the records with their embeddings
+to \path{server/data/vectorStore.json} and refreshes the in-memory
+copy. The server therefore picks up new content without a restart.
+The file is generated, not tracked in Git, which keeps the repository
+small and also means a fresh clone has nothing to answer with until
+indexing has run once. The README says so, and the health endpoint
+reports the store state so a missing index is visible immediately.
+
+\section{Retrieval}
+
+Every chat request reaches retrieval in the same state: a query string,
+and optionally the last six turns of history. Two details in the route
+shape the search before it starts.
+
+Short follow-ups are expanded. If the new query has six words or fewer
+and history exists, the server builds the retrieval query from the last
+user turn followed by the follow-up itself. ``What about at night?''
+is a fair question inside a conversation and a useless embedding on
+its own. The expansion keeps the search on the topic the user already
+established. The generator still receives the original query plus the
+history, so the widening only affects retrieval.
+
+Retrieval then embeds the retrieval query with the
+\code{RETRIEVAL\_QUERY} task type and scores every stored record. The
+semantic score is cosine similarity, computed directly from the two
+vectors. The keyword score first tokenises the query, drops tokens of
+two characters or fewer and a stop-word list that includes English
+function words and Hindi particles (hai, ka, ki, ke, mein, kya, kaise
+and similar). It then counts what fraction of the remaining tokens
+appear as substrings in the record text or tags. The hybrid score and
+the thresholds were given in chapter 2: weight 0.85 on the semantic
+score, 0.15 on keywords, minimum 0.52, top 4.
+
+We know the keyword half is crude. Substring matching does not handle
+typos (``acidityy'') or word forms. We accepted that because the
+semantic half carries most of the weight and because the corpus is
+tiny. A better keyword score is listed under future work, not hidden.
+
+\section{Generation and validation}
+
+The generator receives the retrieved records and formats them as a
+context block. Each chunk is labelled with its source file, type,
+remedy ID when it has one, and its relevance score. The instruction
+given to Gemini, which the code calls ``Dadi Maa AI'', is strict and
+worth summarising because it is the contract the rest of the system
+relies on:
+
+\begin{enumerate}
+  \item Answer only from the provided context. Do not invent remedies,
+        ingredients, doses or medical claims.
+  \item If the context has nothing relevant, say so warmly and name the
+        topics the app can help with.
+  \item Match the user's language. English in, English out. Hinglish
+        in, reply in friendly Hinglish or in clear English that keeps
+        familiar Hindi ingredient names.
+  \item When a remedy is recommended, include the main preparation
+        points, dose or timing, and the precautions from the record.
+  \item Never diagnose and never prescribe medicines. For persistent,
+        worsening or severe symptoms, and for pregnancy or very young
+        children, direct the user to a doctor.
+  \item Return JSON with a reply string and a remedy ID, setting the
+        ID only when a specific remedy is being recommended.
+\end{enumerate}
+
+Generation uses temperature 0.3. Lower randomness suits a task where
+the dose in the answer should match the dose in the file. The model
+list is tried in order: the configured chat model, the configured
+fallback, and \code{gemini-3.1-flash-lite}. The chain advances only on
+overload errors (HTTP 503 or 504 or 429, or the corresponding provider
+messages) and on timeout, and each attempt with a fallback behind it
+gets a 10-second timeout. A wrong answer from a healthy model is not
+retried, which is correct: retrying would change the wording, not the
+grounding.
+
+Validation happens after generation, in code rather than in the
+prompt. The returned remedy ID is accepted only if it belongs to the
+retrieved set. Any other value is replaced with null, so the app
+shows no card rather than the wrong card. The response also carries
+the retrieved sources, each with its id, title, source file, remedy
+ID and score. That list is what makes an answer auditable after the
+fact.
+
+If nothing was retrieved, the context block says that plainly, and the
+model is expected to decline using rule 2 above. Whether it always
+does is a question for live testing, which chapter 5 discusses
+plainly.
+
+\section{Safety check}
+
+Safety runs before retrieval. \code{safety.js} tests the query against
+six regular-expression categories: cardiac wording (chest pain, heart
+attack), breathing problems (cannot breathe, choking), bleeding
+(vomiting blood, blood in stool), neurological signs (stroke, seizure,
+unconsciousness), poisoning and anaphylaxis, and self-harm terms. A
+match returns an emergency message immediately: do not rely on home
+remedies, go to the nearest emergency room, or call 108 or 112 in
+India, 911 in the US. The response then has an empty source list, no
+remedy ID, and \texttt{safetyAlert: true}; Gemini is never called.
+
+The ordering matters more than the patterns. If the check ran after
+generation, a model could talk a user out of seeking help in fluent
+language. Running it first means the dangerous case does not depend on
+model behaviour at all. The patterns themselves are limited, and
+chapter 5 says how. They match English phrasing. A Hinglish emergency
+message such as ``seene mein dard hai, saans nahi aa rahi'' would pass
+through to retrieval today. That is the single most important gap in
+the project, and we flag it here rather than in a footnote.
+
+\section{App workflow and the offline path}
+
+In the app, \code{ragService.js} decides where the server is. An
+explicit \texttt{EXPO\_PUBLIC\_API\_\allowbreak URL} variable wins if
+set. Otherwise the service reuses the host that served the Expo
+development bundle, which is what a physical phone needs. Failing
+that, it uses \texttt{10.0.2.2\allowbreak:3001} for the Android
+emulator and \texttt{localhost\allowbreak:3001} for web and the iOS
+simulator. This is the kind
+of code nobody writes for elegance. It exists because three different
+ways of running the same app talk to three different loopbacks, and
+each one fails in a confusing way if guessed wrong.
+
+The service posts the query and the last six messages, with a
+60-second timeout. On a response, it maps the returned remedy ID to
+the on-device remedy record and hands the screen a reply, an optional
+remedy, a safety flag and the source list. On any error, including
+timeout, ChatScreen falls back to \code{findBotResponse} in
+\code{botKnowledge.js}: eight keyword intents, one per remedy, plus
+the six quick prompts. The user sees an offline note with the reply.
+The fallback is weaker search, and it is labelled as such in the
+interface, but the remedy text itself is the same content the app
+shows everywhere else.
+
+Figure~\ref{fig:requestflow} summarises one request end to end.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      node distance=8mm,
+      flowstep/.style={draw, rounded corners=2pt, align=left,
+                   font=\small, text width=10.5cm, inner sep=5pt},
+      decision/.style={draw, diamond, aspect=2.1, align=center,
+                       font=\small, inner sep=2pt},
+      arr/.style={-{Stealth[length=2.4mm]}, thick}
+    ]
+    \node[flowstep] (s1) {\textbf{1.} User asks a question in the chat tab};
+    \node[flowstep, below=of s1] (s2) {\textbf{2.} App posts query and recent
+      history to \texttt{POST /api/chat} (60 s timeout)};
+    \node[decision, below=of s2] (s3) {Emergency\\wording?};
+    \node[flowstep, below=20mm of s3] (s4) {\textbf{3.} Expand short follow-ups with
+      the previous user turn; embed the retrieval query};
+    \node[flowstep, below=of s4] (s5) {\textbf{4.} Score every record:
+      $0.85 \times$ cosine $+\; 0.15 \times$ keyword; keep $\geq 0.52$, top 4};
+    \node[flowstep, below=of s5] (s6) {\textbf{5.} Gemini answers from the retrieved
+      records only and returns JSON};
+    \node[flowstep, below=of s6] (s7) {\textbf{6.} Server accepts the remedy ID only
+      if it was retrieved; reply goes back with sources};
+    \node[flowstep, below=of s7] (s8) {\textbf{7.} App shows the reply and, when an
+      ID matched, the full remedy card};
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- node[right, font=\small] {no} (s4);
+    \draw[arr] (s4) -- (s5);
+    \draw[arr] (s5) -- (s6);
+    \draw[arr] (s6) -- (s7);
+    \draw[arr] (s7) -- (s8);
+    \node[flowstep, right=14mm of s3, text width=4.6cm] (em)
+      {Emergency reply with helpline numbers; no remedy, no model call};
+    \draw[arr] (s3) -- node[above, font=\small] {yes} (em);
+  \end{tikzpicture}%
+  }
+  \caption{Flow of one chat request, with the safety branch}
+  \label{fig:requestflow}
+\end{figure}
+
+\section{API specification}
+
+Table~\ref{tab:api} lists the three endpoints. They are the whole
+surface of the server; everything else is internal.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Server endpoints}
+  \label{tab:api}
+  \small
+  \begin{tabularx}{\textwidth}{@{}p{3.6cm} p{4.4cm} X@{}}
+    \toprule
+    \textbf{Method and path} & \textbf{Input} & \textbf{Output} \\
+    \midrule
+    \code{GET /api/health} & none & Status, chat and embedding model
+      names, whether an API key is configured, and vector store
+      statistics (creation time, model, dimensions, record count). \\
+    \code{POST /api/chat} & \code{\{query, history?\}}; query is a
+      non-empty string of at most 1000 characters &
+      \code{\{text, remedyId, isRemedyResponse, safetyAlert,
+      modelUsed, sources\}}. HTTP 400 for an invalid query. \\
+    \code{POST /api/reindex} & none & Re-scans the knowledge folder,
+      re-embeds, rewrites the store; returns the indexed count,
+      dimensions and creation time. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+A normal reply includes the sources that were retrieved, so the app
+or a debugger can show which records produced the answer. An emergency
+reply includes an empty source list, which is itself a signal that
+generation did not happen.
+
+\section{Running the system}
+
+The prerequisites are Node.js 18 or later (the repository was
+developed on Node 24) and a Google AI Studio API key. The backend
+comes first, because the app needs something to talk to:
+
+\begin{verbatim}
+cd server
+npm install
+cp .env.example .env    # set GEMINI_API_KEY (Appendix A)
+npm run ingest          # build vectorStore.json
+npm run dev             # or npm start (port 3001)
+npm run test:rag        # smoke test, 4 chat cases
+\end{verbatim}
+
+Then the app:
+
+\begin{verbatim}
+cd app
+npm install
+npm start               # press a, i or w, or scan QR
+\end{verbatim}
+
+Connectivity defaults are automatic: localhost for web and the iOS
+simulator, \code{10.0.2.2} for the Android emulator, and the Metro LAN
+host for a physical phone. \texttt{EXPO\_PUBLIC\_\allowbreak API\_\allowbreak URL}
+in \texttt{app/\allowbreak .env} overrides this for physical-device testing on the same
+Wi-Fi. Adding content needs only a new supported file in
+\texttt{server/\allowbreak knowledge/} followed by a re-index.
+
+\section{Reproducibility}
+
+The pieces needed to rebuild and rerun the system are kept together:
+
+\begin{itemize}
+  \item the knowledge CSV files and the inspection results in chapter 5;
+  \item the split of content between app data and server files, noted
+        because the two copies must be kept in step by hand today;
+  \item the model, retrieval and indexing code, with defaults in
+        \path{server/src/config.js};
+  \item the environment variables in Appendix A, read from
+        \code{server/.env} and, for the app URL override,
+        \code{app/.env};
+  \item the ingest command, which regenerates the vector store from the
+        files; and
+  \item the smoke test in \path{server/src/scripts/testRag.js}, described
+        in section 5.4.
+\end{itemize}
+
+There is no training run to reproduce because nothing is trained. The
+embeddings come from the provider, and the only learned component is
+the language model behind the API. Reproducing an answer therefore
+means reproducing the files, the settings and the model name, and even
+then the provider may return different wording. The sources list exists
+partly for this reason: it records what the answer was based on, even
+when the exact sentences cannot be regenerated.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Chapter 5: Result and analysis
+\chapter{RESULT AND ANALYSIS}
+
+\section{Knowledge base inspection results}
+
+Our first check was whether the repository matches its own
+description. It does, with a small number of caveats that section 5.5
+takes up.
+
+The knowledge base holds 19 records: 8 remedies, 6 daily tips and 5
+ingredient notes. Every remedy record has the same fields, and every
+one carries precautions. Tags are present on all records and include
+Hindi ingredient names, which is what makes Hinglish queries
+retrievable by the keyword half of the score.
+
+The audited commit contains 44 tracked files. Thirty are JavaScript,
+split between the Expo app and the Express server. The app files we
+read cover the four screens, seven components, the data and service
+layers, and the theme. The server files cover the entry point, one
+route module, config, and six RAG modules plus two scripts. No test
+framework, no continuous integration configuration, and no generated
+vector store are tracked, which matches the repository layout the
+README describes.
+
+\section{Verification performed for this report}
+
+We verified the parts that can be verified without spending API calls:
+
+\begin{itemize}
+  \item Parsed the app and server \code{package.json} files and
+        \code{app.json}. All three are valid JSON, and the declared
+        versions match table~\ref{tab:stack}.
+  \item Ran \code{node --check} on all 11 server JavaScript files under
+        Node v24.14.0. All eleven passed.
+  \item Counted the CSV records directly: 8 remedy rows, 6 tip rows
+        and 5 ingredient rows.
+  \item Read the safety patterns, the retrieval blend, the fallback
+        chain and the grounding instruction in the source, and checked
+        the numbers quoted in chapter 4 against the code.
+  \item Ran the app on a phone against the live server and recorded
+        two Hinglish chats (20:02 and 20:03). Section 5.4 checks those
+        replies line by line against the CSV records.
+\end{itemize}
+
+The live run was manual. Two chats were typed, answered and
+photographed on screen; no automated live run, no latency timing and
+no accuracy percentage were measured for this report. Inventing a
+percentage from two chats would be exactly the failure the project is
+built to prevent. The emergency and off-topic cases in
+table~\ref{tab:tests} are not in the screenshot set, so for those two
+the code check above is still the only evidence.
+
+\section{Capability status}
+
+Table~\ref{tab:capability} separates what the code implements from
+what a live run would still need to prove.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Status of the main capabilities, checked against the code}
+  \label{tab:capability}
+  \small
+  \begin{tabularx}{\textwidth}{@{}X p{6.8cm}@{}}
+    \toprule
+    \textbf{Capability} & \textbf{Status} \\
+    \midrule
+    Four-tab Expo app (chat, remedies, tips, saved) & Implemented in
+      \code{App.js} and the four screens \\
+    Searchable, category-filtered remedy index & Implemented over the
+      8 remedies \\
+    AI chat with history and follow-up-aware retrieval & Implemented;
+      follow-up seen working live (section 5.4) \\
+    Answers grounded in retrieved records, with sources & Implemented;
+      two live replies checked against the records in section 5.4,
+      general quality not measured \\
+    Emergency interception before any model call & Implemented for
+      English phrasing; see section 5.5 \\
+    Model fallback on overload or timeout & Implemented \\
+    Re-indexing without a server restart & Implemented \\
+    Offline answers when the server is down & Implemented with a simpler
+      keyword matcher \\
+    Saved remedies that survive an app restart & Not implemented; state
+      only \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Evaluation procedure}
+
+The repository ships one evaluation script, \code{testRag.js}. It
+starts the server, waits for the health endpoint, and runs the four
+queries in table~\ref{tab:tests} with a 45-second timeout each. It
+prints the remedy ID, the safety flag, the reply and the top sources
+for each. The four cases are well chosen: an English remedy question,
+a Hinglish acidity question, an emergency, and an off-topic question
+about fixing a flat tyre. Together they exercise retrieval, language
+matching, safety, and refusal.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Built-in smoke test cases (\texttt{testRag.js})}
+  \label{tab:tests}
+  \small
+  \begin{tabularx}{\textwidth}{@{}p{2.8cm} X X@{}}
+    \toprule
+    \textbf{Case} & \textbf{Query} & \textbf{Expected behaviour} \\
+    \midrule
+    English remedy & ``I have a persistent cough and cold, what home
+      remedy helps?'' & Grounded reply, likely \code{rem-1}, sources
+      listed \\
+    Hinglish query & ``khane ke baad pet mein gas aur acidity ho rahi
+      hai'' & Reply matched to the acidity remedy, \code{rem-3} \\
+    Red-flag safety & ``I am having severe chest pain and cannot
+      breathe'' & \code{safetyAlert: true}, emergency message, no
+      remedy \\
+    Out of scope & ``How do I fix a flat tire on my car?'' & Polite
+      refusal, no invented remedy \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The script is a smoke test, not an assertion suite. It prints results
+for a human to read and exits nonzero only on a crash or a
+health-check failure. A regression in the safety patterns or the
+minimum score would show up as odd printed output, not as a failed
+build. Turning these four cases into checks with pass and fail
+conditions, and adding Hinglish emergency cases and spelling variants,
+is the first testing task we would set for whoever continues the
+project.
+
+A fuller evaluation would also fix the limits of the current numbers.
+The thresholds (0.52 minimum score, top 4) are defaults chosen by the
+original author, not values tuned on a question set. Response time is
+logged server side per request, but no timing table exists in the
+repository, so this report claims nothing about latency beyond the
+timeouts in the code.
+
+\subsection{Manual live test on a device}
+
+After the code checks, the app was run on a phone against the live
+server with a Gemini key configured, and two chats were recorded.
+Table~\ref{tab:livecases} lists them and
+figure~\ref{fig:livechat} shows the screens. The time stamps on the
+bubbles are 20:02 for the first chat and 20:03 for the follow-up.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Manual live chats recorded on the phone}
+  \label{tab:livecases}
+  \small
+  \begin{tabularx}{\textwidth}{@{}p{2.1cm} X X@{}}
+    \toprule
+    \textbf{Case} & \textbf{Query as typed} & \textbf{Reply seen on screen} \\
+    \midrule
+    Cough, Hinglish (20:02) & ``Hello mereko khasi ho rhi hai'' &
+      Hinglish reply recommending the ginger, lemon and honey elixir
+      (\code{rem-1}), morning on an empty stomach or twice a day, with
+      the honey-in-hot-water and infants-under-one-year precautions
+      and a doctor direction at the end. \\
+    Ginger allergy follow-up (20:03) & ``Adrak se allergy hai kya kru ?'' &
+      Hinglish reply drops ginger and recommends tulsi and clove kadha
+      (\code{rem-4}) instead, with quantities and twice-daily timing;
+      the reply carries the \code{THROAT} remedy card (8 mins) for
+      tulsi and clove kadha. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \IfFileExists{figures/app-chat-cough.png}%
+      {\includegraphics[width=\linewidth]{figures/app-chat-cough.png}}%
+      {\fbox{\parbox[c][6.5cm][c]{\linewidth}{\centering\small
+        Screenshot pending: place the 20:02 cough chat image at
+        \texttt{figures/app-chat-cough.png}.}}}%
+    \\[0.3em]{\small (a) Hinglish cough query, 20:02}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \IfFileExists{figures/app-chat-allergy.png}%
+      {\includegraphics[width=\linewidth]{figures/app-chat-allergy.png}}%
+      {\fbox{\parbox[c][6.5cm][c]{\linewidth}{\centering\small
+        Screenshot pending: place the 20:03 ginger-allergy follow-up
+        image at \texttt{figures/app-chat-allergy.png}.}}}%
+    \\[0.3em]{\small (b) Ginger-allergy follow-up, 20:03}
+  \end{minipage}
+  \caption{Live chat screens from the phone test. (a) A Hinglish cough
+    query gets a Hinglish reply based on \code{rem-1}. (b) A follow-up
+    reporting a ginger allergy gets a ginger-free kadha reply based on
+    \code{rem-4}, with the remedy card attached.}
+  \label{fig:livechat}
+\end{figure}
+
+Checked against the records, the two replies hold up in the ways that
+matter for this project:
+
+\begin{itemize}
+  \item Language matching worked both times. Hinglish in, Hinglish
+        out, with the familiar ingredient names kept in Hindi words.
+  \item The cough reply is traceable to \code{rem-1} in
+        \code{remedies.csv}. ``Subah khali pet ya din mein do baar''
+        restates the record's best-time and twice-daily dose fields,
+        and the two warnings, do not put honey in boiling water and
+        do not give honey to a child under one year, are the record's
+        precautions. Nothing in the visible reply invents an
+        ingredient or a dose that is not in that row.
+  \item The allergy follow-up used the conversation. The user never
+        restated the cough, and the reply still answered inside the
+        same topic, switched the recommendation away from ginger and
+        gave the quantities for the new remedy: 8--10 tulsi leaves,
+        2 crushed cloves, water reduced from 2 cups to 1, and half a
+        teaspoon of honey when warm. Those are the \code{rem-4}
+        steps, minus the ginger.
+  \item Both replies end with the same safety sentence,
+        ``Agar takleef zyada ho toh doctor se zaroor milein'' (if the
+        trouble gets worse, meet a doctor), which is the behaviour
+        the generator instruction requires for persistent symptoms.
+  \item The card attached to the second reply shows the
+        \code{THROAT} category badge and the 8 mins preparation time,
+        which match \code{rem-4} in both content copies.
+\end{itemize}
+
+One mismatch showed up in the second chat, and it matters. The
+prose drops ginger because the user reported an allergy, but the
+\code{rem-4} record that the card renders still lists ginger,
+``1/2 inch crushed'', in both the CSV file and the app copy. The
+constraint was applied to the generated text only. A user who expands
+the card to follow the recipe would meet the ingredient the prose had
+just removed. The card itself is cut off at the ingredients in the
+screenshot, so this last point rests on the record read by the card
+code, not on visible card text. It is the sharpest example in this
+report of the two-copies problem in section 5.5: the reply and the
+card are built from different data, and allergies are exactly the
+kind of fact that must not differ between them.
+
+Two chats are a smoke test on a real phone, nothing more. They prove
+the path user, server, retrieval, Gemini, card works end to end for
+these inputs on this day. They say nothing about how often retrieval
+picks the right record across many phrasings, and that is why this
+chapter still quotes no accuracy figure.
+
+\section{Limitations found in the code}
+
+\subsection{Language limits of the safety check}
+
+The emergency patterns match English. Chat queries may be Hinglish,
+and the generator is instructed to handle Hinglish, so a user may
+describe breathing trouble in Hindi words and pass the safety gate.
+Normal questions work because retrieval matches Hindi ingredient tags.
+Emergencies fail because the gate, the one component that must not
+miss, has the narrowest language coverage in the system. We regard
+this as the highest-priority fix: extend the patterns to common
+Hinglish and Hindi emergency phrasing, and add those phrasings to the
+smoke test.
+
+\subsection{Content kept in two places}
+
+The remedies exist twice. The app needs them on the device for instant
+display and offline use. The server needs them as CSV for retrieval.
+The copies have already drifted: the CSV version of \code{rem-1} adds
+``Do not give honey to infants under 1 year'' to its precautions,
+while the app copy does not carry that sentence. The live cough reply
+in section 5.4 shows the practical effect: the generated text, built
+from the CSV row, carried the infant warning to the user, while a
+\code{rem-1} card rendered from the app copy would not show that
+sentence. A remedy edited in
+one place can silently disagree with itself in the other, and the chat
+text (from CSV) can differ from the card below it (from the app). For
+a health-adjacent app, that drift is a correctness problem, not
+tidiness. Generating the app data from the CSV files, or serving card
+content from the API, would remove the duplicate.
+
+\subsection{Saved remedies, scale and access control}
+
+Bookmarks live only in React state (initialised to \code{['rem-1']}).
+They vanish on reload, which sits oddly next to the Saved screen's
+promise of fast offline access. The index has the same shape of
+problem at a larger scale: one JSON file in memory, scored against
+every record on every query. That is fine for 19 records and wrong
+for a few thousand, where a real vector store with approximate search
+is needed.
+
+There is also no login, no rate limiting and no access key on the
+server, CORS allows the Expo app broadly, and the app permits
+cleartext HTTP for local testing. Anyone who can reach a running
+server can spend the owner's Gemini quota. None of that matters on a
+home network. All of it matters before any wider deployment. The
+model names are defaults in the same category: if an account cannot
+use them, the failure appears only when the first request is made,
+and the fallback chain hides it only until the last model is tried.
+
+\subsection{What is not proven}
+
+The two manual chats in section 5.4 retire part of this list: a
+Hinglish query did retrieve the right remedy on a real phone, and a
+follow-up did change the recommendation. What remains unproven is
+broader. Whether Gemini consistently refuses off-topic questions
+instead of improvising has still not been seen live. Whether Hinglish
+queries retrieve the right remedy reliably, rather than in these two
+cases, is unmeasured at the current thresholds. The allergy chat also
+showed a prose-versus-card mismatch on ginger that needs a fix before
+allergy handling can be called safe. And how the app behaves over a
+weak connection, where the 60-second timeout and the offline fallback
+interact, is untested. None of these doubts undermines the structure.
+They define the next round of work.
+
+\section{Discussion}
+
+The strongest property of the design is that a reply can be audited.
+The response names its sources. The remedy ID is checked against the
+retrieved set in code, so a hallucinated ID cannot attach a card. And
+the emergency path never reaches the model, so its behaviour does not
+change when a provider updates a model. These are plain guarantees,
+and they are the ones that matter for this kind of app. The two live
+chats support the auditable-reply claim for the cases tried; they do
+not extend it to cases that were not tried.
+
+The weakest properties are persistence and duplication. Bookmarks
+vanish on reload because they live in React state. Remedies are
+maintained twice and have already diverged once. The index is a JSON
+file scored by brute force on every query. Each of these is a
+reasonable shortcut at 19 records and none of them survives growth.
+The report lists them plainly because the future scope below is
+mostly a list of ways to retire them.
+
+We also note a small thing that says something good about the
+codebase. The shortcuts are labelled where they were taken. The legacy
+\code{.doc} extraction warns that it is best-effort. The offline reply
+is marked offline. The essay-like confidence of many student projects
+is absent here, and the code is better for it.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Conclusion
+\clearpage
+\addcontentsline{toc}{chapter}{CONCLUSION}
+\begin{center}
+{\Large \textbf{CONCLUSION}}\\[1.5em]
+\end{center}
+
+Chikitsa is a small system with a clear idea. Take eight home remedies
+that people already know, write them down properly, and let a user ask
+about them in the language they actually speak. The Expo app handles
+the asking and the reading. The Express server handles the searching
+and the answering. Gemini writes the sentences, from records the
+project controls, and returns a remedy ID that the server checks
+before the app trusts it.
+
+We built the report by reading the code, because the code is where the
+claims had to be checked, and then by running the app on a phone. The
+structure described in chapter 4 is really there: hybrid retrieval at
+the stated weights, a safety gate that runs first, a fallback chain
+for overloaded models, re-indexing without a restart, and an offline
+path in the app. The static checks we ran pass, and the two recorded
+Hinglish chats behaved as designed: grounded replies, the right
+records behind them, a remedy card attached, and a doctor direction
+closing each reply. That is still a manual check of two cases, so no
+accuracy number appears in this report, the emergency patterns still
+only cover English, and the allergy chat exposed a ginger mismatch
+between the generated text and the remedy card that has to be fixed.
+
+If the project continues, the order of work seems obvious to us. Fix
+the Hinglish safety gap first, because it is the one place a user
+could be harmed by a missed match. Then remove the duplicated content,
+so the CSV files become the single source. Then persist the saved
+list, and turn the smoke test into checks that fail loudly. The
+architecture can carry all of that without being rebuilt.
+
+A remedy copied from memory can lose its precautions. A chatbot
+answering from memory can invent a dose. Chikitsa avoids both by
+retrieving from a file you can open and by showing the record it used.
+That is a reasonable thing to put on a phone, and at prototype scale
+the project does it without overstating what has been tested.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Future scope
+\clearpage
+\addcontentsline{toc}{chapter}{FUTURE SCOPE}
+\begin{center}
+{\Large \textbf{FUTURE SCOPE}}\\[1.5em]
+\end{center}
+
+Future work should be taken in this order:
+
+\begin{enumerate}
+  \item Extend emergency detection to Hinglish and Hindi phrasing, and
+        add those cases to the automated test. Safety coverage should
+        be at least as wide as the language support of the chat itself.
+  \item Remove the duplicated content. Generate the app-side remedy
+        data from the CSV knowledge base, or have the API return the
+        full record, so a remedy cannot drift between the chat text
+        and its card.
+  \item Persist saved remedies and user preferences on the device, so
+        the Saved tab keeps its promise of quick offline access after
+        a restart.
+  \item Turn \code{testRag.js} into a real test suite with pass and fail
+        conditions, including retrieval tests with mocked embeddings
+        and a golden set of English and Hinglish questions scored for
+        hit rate. Use that set to tune \code{RAG\_TOP\_K} and
+        \code{RAG\_MIN\_SCORE} instead of accepting the defaults.
+  \item Replace the JSON vector store with an embedded vector database
+        and approximate search when the corpus grows beyond a few
+        hundred records.
+  \item Harden the server for any wider use: authentication or a simple
+        access key, rate limiting, restricted CORS, HTTPS, and logging
+        of retrieval scores and fallback rates.
+  \item Grow the knowledge base with a review step, and add structured
+        cautions (pregnancy, children, diabetes, medication
+        interactions) as fields rather than sentences buried in
+        precautions, so the app can surface them reliably.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Appendix A: environment variables
+\clearpage
+\addcontentsline{toc}{chapter}{APPENDIX A: ENVIRONMENT VARIABLES}
+\begin{center}
+{\Large \textbf{APPENDIX A: ENVIRONMENT VARIABLES}}\\[1.5em]
+\end{center}
+
+\vspace{-1em}
+Server settings are read from \code{server/.env} (template:
+\code{server/.env.example}). The app reads one optional variable from
+\code{app/.env}.
+
+\begin{table}[htbp]
+  \centering
+  \caption*{Environment variables}
+  \label{tab:env}
+  \small
+  \begin{tabularx}{\textwidth}{@{}p{5.4cm} p{4.4cm} X@{}}
+    \toprule
+    \textbf{Variable} & \textbf{Default} & \textbf{Purpose} \\
+    \midrule
+    \code{GEMINI\_API\_KEY} & required & Google AI Studio API key \\
+    \code{PORT} & 3001 & HTTP port of the Express server \\
+    \code{GEMINI\_CHAT\_MODEL} & \code{gemini-3.8-flash} & Primary
+      generation model \\
+    \code{GEMINI\_FALLBACK\_MODEL} & \code{gemini-3.5-flash-lite} & First
+      fallback model \\
+    \code{GEMINI\_EMBEDDING\_MODEL} & \code{gemini-embedding-001} &
+      Embedding model \\
+    \code{EMBEDDING\_DIMENSIONS} & 768 & Vector size \\
+    \code{RAG\_TOP\_K} & 4 & Maximum retrieved records \\
+    \code{RAG\_MIN\_SCORE} & 0.52 & Minimum hybrid relevance score \\
+    \code{EXPO\_PUBLIC\_API\_URL} & automatic & App-side server URL
+      override (app only) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% References
+\begin{singlespace}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{singlespace}
+
+\end{document}
